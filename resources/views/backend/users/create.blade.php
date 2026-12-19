@@ -1,0 +1,95 @@
+@extends('backend.layouts.app-master')
+
+@section('content')
+<div
+    class="page-title-section border-bottom mb-1 d-lg-flex justify-content-between align-items-center d-block bg-theme-green">
+    <div class="p-title">
+        <h3 class="fw-bold text-white m-0">Add New User</h3>
+    </div>
+
+</div>
+<div class="page-content bg-white p-lg-5 px-2">
+
+    <div class="alert alert-danger" id="error" style="display:none"></div>
+    <div class="alert alert-success" id="success" style="display:none"></div>
+
+    <form method="POST" action="">
+        @csrf
+        <div class="row">
+            <div class="col-lg-12">
+
+                <div class="form-section mb-5">
+                    <div class="form-section mb-5 form-section-title m-xl-0 mx-2 my-3">
+                        <h4 class="fw-bold mt-0">Add New User And Assign Role.</h4>
+                    </div>
+                </div>
+
+                <div class="container mt-4">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input value="{{ old('name') }}" type="text" class="form-control" name="name"
+                            placeholder="Name">
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input value="{{ old('email') }}" type="email" class="form-control" name="email"
+                            placeholder="Email address">
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input value="{{ old('username') }}" type="text" class="form-control" name="username"
+                            placeholder="Username">
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="PassWord" class="form-label">Password</label>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <input type="password" autocomplete="off" class="form-control" id="password"
+                                    placeholder="Enter Password" name="password" maxlength="20">
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="password" autocomplete="off" class="form-control" id="confirm_password"
+                                    placeholder="Enter Confirm Password" name="confirm_password" maxlength="20">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role</label>
+                        <select class="mySelect form-control form-control-sm" id="role" name="role">
+                            <option value=''>--Select--</option>
+                            @foreach ($roles as $role)
+                            <option value="{{ $role->id }}">
+                                {{ $role->name }}
+                            </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+
+                    <div>&nbsp;</div>
+                    <div class="mb-3">
+                        <button type="submit"
+                            class="btn bg-theme-green text-white d-inline-flex align-items-center gap-3">Save
+                            user</button>
+                        <a href="{{ route('users.index') }}" class="btn btn-default">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+
+$(document).ready(function(e) {
+    $('.mySelect').select2();
+});
+</script>
+<!--Select 2 -->
+<link href="{!! url('assets/css/select2.min.css') !!}" rel="stylesheet">
+<script src="{!! url('assets/js/select2.min.js') !!}"></script>
+@endsection

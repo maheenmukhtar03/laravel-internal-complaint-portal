@@ -1,0 +1,56 @@
+<?php
+namespace App\Http\Controllers\Backend;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Http\Traits\Configuration\ConfigurationTrait;
+use App\Models\Configuration; 
+use App\Models\ComplaintStatus;
+
+class ConfigurationController extends Controller
+{
+    use ConfigurationTrait;
+    public function form(Request $request)
+    {
+        $data = array();
+
+        $objectComplaintStatus                  = new ComplaintStatus;
+        //get configurations
+        $configurations                         = $this->getConfigurations();
+        $data['configurations']                 = $configurations;
+        $data['booleanOptions']                 = config('constants.boolean_options'); 
+
+        return view('backend.configurations.form')->with($data);
+    }
+
+    public function save(Request $request)
+    {
+        $input = $request->input();
+
+        if(!empty($input))
+        {
+            unset($input['_token']);
+            unset($input['submit']);
+
+            foreach($input as $name=>$value)
+            {
+                if (is_array($value)) 
+                {
+                    $value = implode(',',$value);
+                }
+                
+                $updateConfiguration = Configuration::updateOrCreate(['name' => $name], [ 
+                    'value' => $value
+                ]);
+            }
+
+            #cache clear
+            \Artisan::call('cache:clear');
+            \Artisan::call('config:clear');
+
+        }
+
+        return redirect(route('configurations.form'))->with('success', "Saved Changes Successfully.");
+
+    }
+}
